@@ -1,0 +1,20 @@
+### ### # Welcome to the IntersectBot wiki!
+
+**Authenticate vm in google container register -  run in all nodes**
+
+https://cloud.google.com/container-registry/docs/advanced-authentication
+
+**Swarm commands**
+
+` docker swarm join --token SWMTKN-1-16g1zqefr6cpen78tmczxmjil6ejqwutx487d129suxegsthoh-0pqn30sz4ea3v1zlcu7081l63 10.128.0.6:2377`
+
+`docker service ls`
+
+`docker service create --replicas 3 --name le-bot -p 80:8000 --with-registry-auth  gcr.io/axpress/github.com/gabrielpsilva/intersectbot:latest`
+
+`docker service rm le-bot`
+
+`docker node ls`
+
+`docker service ps le-bot`
+
