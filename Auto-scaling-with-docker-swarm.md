@@ -40,12 +40,12 @@ docker network rm <service name>
 
 **Database service**
 ```bash
-database service docker service create
---name db
--e MYSQL_ROOT_PASSWORD=123
--p 3306:3306
---replicas 1
---network bot-net
---placement-pref 'spread=node.hostname.node1' #not ideal but at least force the database to be always in the same node
+docker service create \
+--name db \
+-e MYSQL_ROOT_PASSWORD=123 \
+-p 3306:3306 \
+--replicas 1 \
+--network bot-net \
+--placement-pref 'spread=node.hostname.node1' \
 mysql:8.0.19
 ```
