@@ -12,6 +12,7 @@ You can read more about Docker in swarm mode at [Docker docs](https://docs.docke
 # Setting up Docker swarm mode
 SSH into your master node and initialize swarm mode
 ```bash
+docker network create --driver overlay <network name>
 docker swarm init --advertise-addr <node ip here>
 # take note of the output you will need it for next step
 ```
@@ -24,7 +25,6 @@ Back to the master node you should be ready to set your service up
 
 **Application service**
 ```bash
-docker network create --driver overlay <network name>
 docker network ls
 docker node ls
 docker service create --replicas 3 --name <service name> -p 80:8000 --network bot-net --with-registry-auth
@@ -42,10 +42,10 @@ docker network rm <service name>
 ```bash
 docker service create \
 --name db \
--e MYSQL_ROOT_PASSWORD=123 \
+-e MYSQL_ROOT_PASSWORD=<password> \
 -p 3306:3306 \
 --replicas 1 \
 --network bot-net \
---placement-pref 'spread=node.hostname.node1' \
+--placement-pref 'spread=node.hostname.<hostname>' \
 mysql:8.0.19
 ```
