@@ -1,37 +1,11 @@
-### ### # Welcome to the IntersectBot wiki!
-
-**Authenticate vm in google container register -  run in all nodes**
-
-https://cloud.google.com/container-registry/docs/advanced-authentication
-
-**Swarm commands**
-
-` docker swarm join --token SWMTKN-1-16g1zqefr6cpen78tmczxmjil6ejqwutx487d129suxegsthoh-0pqn30sz4ea3v1zlcu7081l63 10.128.0.6:2377`
-
-`docker service ls`
-
-`docker service create --replicas 3 --name le-bot -p 80:8000 --network bot-net --with-registry-auth  gcr.io/axpress/github.com/gabrielpsilva/intersectbot:latest`
-
-`docker service rm le-bot`
-
-`docker node ls`
-
-`docker service ps le-bot`
-
-`docker network create --driver overlay bot-net`
-
-`docker network ls`
-
-`docker service inspect le-bot -f "{{ .Endpoint.VirtualIPs }}"`
-
-
-**database service**
-docker service create \
---name db \
--e MYSQL_ROOT_PASSWORD=123 \
--p 3306:3306 \
---replicas 1 \
---network bot-net \
---placement-pref 'spread=node.hostname.node1' \
-mysql:8.0.19
-
+1. [V] - Create Slack bot
+1. [V] - Host source on GitHub
+1. [V] - Deploy on Docker in swarm mode
+1. [V] - Store and retrieve from a database deployed in Docker swarm
+1. [V] - Go 1.12
+1. [V] - Protect secrets
+1. [V] - Documentation for general deployment 
+1. [ ] - Unit Testing
+1. [ ] - Integration Testing
+1. [V] - CI. optional CICD
+1. [ ] - Invite for demo in a Slack org
