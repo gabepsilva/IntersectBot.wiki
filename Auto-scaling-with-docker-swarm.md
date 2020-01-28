@@ -12,9 +12,9 @@ You can read more about Docker in swarm mode at [Docker docs](https://docs.docke
 # Setting up Docker swarm mode
 SSH into your master node and initialize swarm mode
 ```bash
-docker network create --driver overlay <network name>
 docker swarm init --advertise-addr <node ip here>
 # take note of the output you will need it for next step
+docker network create --driver overlay <network name>
 ```
 SSH into the secondary/slave/worke nodes to join your cluster
 ```bash 
