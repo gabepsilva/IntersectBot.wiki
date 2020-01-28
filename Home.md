@@ -19,4 +19,3 @@
 10. [V] - CI. optional CICD
 11. [O] - Invite for demo in a Slack org
 
-**No Extra points, but impressed** 
