@@ -17,5 +17,5 @@
 8. [V] - Unit Testing
 9. [O] - Integration Testing
 10. [V] - CI. optional CICD
-11. [O] - Invite for demo in a Slack org
+11. [V] - Invite for demo in a Slack org
 
